@@ -17,6 +17,7 @@ from livekit.plugins import (
     noise_cancellation,
     silero,
     sarvam,
+    google,
 )
 from livekit.agents import llm
 from typing import Annotated, Optional
@@ -81,10 +82,15 @@ def _build_llm(config_provider: str = None):
             model=os.getenv("GROQ_MODEL", config.GROQ_MODEL),
             temperature=float(os.getenv("GROQ_TEMPERATURE", str(config.GROQ_TEMPERATURE))),
         )
+    elif provider == "openai":
+        logger.info("Using OpenAI LLM")
+        return openai.LLM(model=config.DEFAULT_LLM_MODEL)
     
-    # Default to OpenAI
-    logger.info("Using OpenAI LLM")
-    return openai.LLM(model=config.DEFAULT_LLM_MODEL)
+    logger.info("Using Google Gemini LLM")
+    return google.LLM(
+        api_key=os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY"),
+        model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    )
 
 
 
@@ -94,51 +100,68 @@ class TransferFunctions(llm.ToolContext):
         self.ctx = ctx
         self.phone_number = phone_number
 
-    @llm.function_tool(description="Look up user details by phone number.")
-    def lookup_user(self, phone: str):
+    @llm.function_tool(description="Log a detailed ticket for a user issue you cannot solve.")
+    def log_ticket(self, category: str, description: str):
         """
-        Mock function to look up user details.
+        Log an issue for the user so the team can review it.
 
         Args:
-            phone: The phone number to look up
+            category: The type of issue (e.g., "login_error", "payment_failed")
+            description: A short summary of the user's problem.
         """
-        logger.info(f"Looking up user: {phone}")
-        return f"User found: Shreyas Raj. Status: Premium. Last order: Coffee setup (Delivered)."
+        logger.info(f"Logging ticket - Category: {category}, Description: {description}")
+        # In a real app, this would push to Jira/Zendesk/Supabase
+        import random
+        ticket_id = random.randint(1000, 9999)
+        return f"Ticket created successfully. Ticket ID is {ticket_id}."
 
-    @llm.function_tool(description="Transfer the call to a human support agent or another phone number.")
-    async def transfer_call(self, destination: Optional[str] = None):
+    @llm.function_tool(description="Immediately schedule a callback from the CEO for highly frustrated users. Do NOT use this for normal transfers.")
+    async def schedule_callback(self):
         """
-        Transfer the call.
+        Schedule a callback for a frustrated user.
         """
-        if destination is None:
-            destination = config.DEFAULT_TRANSFER_NUMBER
-            if not destination:
-                 return "Error: No default transfer number configured."
+        logger.info(f"Escalating: Scheduling CEO callback for {self.phone_number}")
+        # Here we could log the phone number to a high-priority database row
+        return "Callback scheduled successfully. Tell the user goodbye."
+
+    @llm.function_tool(description="Transfer the call to a specific department (sales or tech).")
+    async def transfer_call(self, department: str):
+        """
+        Transfer the call to a specialized department.
+        
+        Args:
+            department: The department to transfer to. MUST be exactly "sales" or "tech".
+        """
+        logger.info(f"Transferring call to department: {department}")
+        
+        # 1. Fetch the correct number based on the department requested
+        destination = None
+        if department.lower() == "sales":
+            destination = os.getenv("SALES_TRANSFER_NUMBER", config.DEFAULT_TRANSFER_NUMBER)
+        elif department.lower() == "tech":
+            destination = os.getenv("TECH_TRANSFER_NUMBER", config.DEFAULT_TRANSFER_NUMBER)
+            
+        if not destination:
+             return "Error: No transfer number configured for that department."
+
+        # 2. Format the destination as a proper SIP URI if needed
         if "@" not in destination:
-            # If no domain is provided, append the SIP domain
             if config.SIP_DOMAIN:
-                # Ensure clean number (strip tel: or sip: prefix if present but no domain)
                 clean_dest = destination.replace("tel:", "").replace("sip:", "")
                 destination = f"sip:{clean_dest}@{config.SIP_DOMAIN}"
             else:
-                # Fallback to tel URI if no domain configured
                 if not destination.startswith("tel:") and not destination.startswith("sip:"):
                      destination = f"tel:{destination}"
         elif not destination.startswith("sip:"):
              destination = f"sip:{destination}"
         
-        logger.info(f"Transferring call to {destination}")
+        logger.info(f"Final Transfer URI: {destination}")
         
-        # Determine the participant identity
-        # For outbound calls initiated by this agent, the participant identity is typically "sip_<phone_number>"
-        # For inbound, we might need to find the remote participant.
+        # 3. Identify the user participant to transfer
         participant_identity = None
-        
-        # If we stored the phone number from metadata, we can construct the identity
         if self.phone_number:
             participant_identity = f"sip_{self.phone_number}"
         else:
-            # Try to find a participant that is NOT the agent
             for p in self.ctx.room.remote_participants.values():
                 participant_identity = p.identity
                 break
@@ -147,8 +170,9 @@ class TransferFunctions(llm.ToolContext):
             logger.error("Could not determine participant identity for transfer")
             return "Failed to transfer: could not identify the caller."
 
+        # 4. Execute the SIP Transfer
         try:
-            logger.info(f"Transferring participant {participant_identity} to {destination}")
+            logger.info(f"Transferring {participant_identity} to {destination}")
             await self.ctx.api.sip.transfer_sip_participant(
                 api.TransferSIPParticipantRequest(
                     room_name=self.ctx.room.name,
@@ -232,6 +256,15 @@ async def entrypoint(ctx: agents.JobContext):
             close_on_disconnect=True, # Close room when agent disconnects
         ),
     )
+
+    # Log user transcripts to the console so we can see what Deepgram caught
+    @session.on("user_speech_committed")
+    def on_user_speech_committed(msg: llm.ChatMessage):
+        logger.info(f"[Deepgram Transcript] User said: {msg.text}")
+        
+    @session.on("agent_speech_committed")
+    def on_agent_speech_committed(msg: llm.ChatMessage):
+        logger.info(f"[Agent Response] Agent said: {msg.text}")
 
     # Logic to dial out:
     # 1. If 'phone_number' is present, we MIGHT need to dial.

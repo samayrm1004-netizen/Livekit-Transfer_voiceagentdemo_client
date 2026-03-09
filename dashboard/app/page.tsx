@@ -39,7 +39,7 @@ export default function Home() {
         </div>
 
         <footer className="text-sm text-gray-500 animate-in fade-in duration-1000 delay-500 text-center space-y-2">
-          <p>Powered by <span className="text-white font-semibold">Rapid X AI</span></p>
+          <p>Powered by <span className="text-white font-semibold">Samay AI</span></p>
           <div className="flex gap-4 justify-center text-xs">
             <a href="https://instagram.com/ai.w.raj" target="_blank" className="hover:text-pink-400 transition-colors">Instagram: @ai.w.raj</a>
             <span className="text-gray-700">|</span>

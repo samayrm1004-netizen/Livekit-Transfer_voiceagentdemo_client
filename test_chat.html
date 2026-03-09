@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samay AI - Agent Test Harness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a2e;
+            --bg-input: #16162a;
+            --border: #2a2a4a;
+            --text-primary: #e8e8f0;
+            --text-secondary: #8888aa;
+            --text-muted: #5a5a7a;
+            --accent: #6c5ce7;
+            --accent-glow: rgba(108, 92, 231, 0.3);
+            --accent-light: #a29bfe;
+            --agent-bubble: #1e1e38;
+            --tool-bg: #1a2a1a;
+            --tool-border: #2a4a2a;
+            --tool-text: #6abf69;
+            --danger: #e74c3c;
+            --success: #27ae60;
+            --mic-active: #e74c3c;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* --- Header --- */
+        .header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .header-title h1 {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .header-title p {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            background: rgba(39, 174, 96, 0.1);
+            border: 1px solid rgba(39, 174, 96, 0.3);
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--success);
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        .btn-small {
+            padding: 6px 14px;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .btn-small:hover {
+            border-color: var(--accent);
+            color: var(--accent-light);
+        }
+
+        .btn-small.active {
+            border-color: var(--accent);
+            color: var(--accent-light);
+            background: rgba(108, 92, 231, 0.1);
+        }
+
+        .btn-small.danger:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+            background: rgba(231, 76, 60, 0.08);
+        }
+
+        /* --- Config Bar --- */
+        .config-bar {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 8px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-shrink: 0;
+            font-size: 11px;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+        }
+
+        .config-tag {
+            padding: 3px 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-secondary);
+            font-family: 'SF Mono', monospace;
+        }
+
+        /* --- System Prompt Panel --- */
+        .system-banner {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 8px 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background 0.2s;
+        }
+
+        .system-banner:hover {
+            background: var(--bg-card);
+        }
+
+        .system-banner-text {
+            font-size: 12px;
+            color: var(--text-secondary);
+            flex: 1;
+        }
+
+        .system-banner-toggle {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .system-prompt-panel {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .system-prompt-panel.open {
+            max-height: 300px;
+            padding: 14px 24px;
+            overflow-y: auto;
+        }
+
+        .system-prompt-panel pre {
+            font-size: 11px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'SF Mono', monospace;
+        }
+
+        /* --- Chat --- */
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            scroll-behavior: smooth;
+        }
+
+        .chat-container::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .chat-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chat-container::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 3px;
+        }
+
+        .message {
+            display: flex;
+            gap: 10px;
+            max-width: 80%;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .message.agent .message-avatar {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: white;
+        }
+
+        .message.user .message-avatar {
+            background: #2d2d5e;
+            color: var(--text-primary);
+        }
+
+        .message-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .message-bubble {
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        .message.agent .message-bubble {
+            background: var(--agent-bubble);
+            border: 1px solid var(--border);
+            border-bottom-left-radius: 4px;
+        }
+
+        .message.user .message-bubble {
+            background: var(--accent);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .message-time {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .message.user .message-meta {
+            justify-content: flex-end;
+        }
+
+        /* Audio play btn inside agent messages */
+        .btn-play-audio {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--accent-light);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            transition: all 0.2s;
+        }
+
+        .btn-play-audio:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        /* Tool Events */
+        .tool-event {
+            margin: 2px 0;
+            padding: 8px 12px;
+            background: var(--tool-bg);
+            border: 1px solid var(--tool-border);
+            border-radius: 10px;
+            font-size: 11px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tool-event-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: rgba(106, 191, 105, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+
+        .tool-event-body {
+            flex: 1;
+        }
+
+        .tool-event-name {
+            font-weight: 600;
+            color: var(--tool-text);
+            margin-bottom: 2px;
+        }
+
+        .tool-event-args {
+            color: var(--text-secondary);
+            font-family: 'SF Mono', monospace;
+            font-size: 10px;
+        }
+
+        .tool-event-result {
+            color: var(--text-muted);
+            font-size: 10px;
+            margin-top: 2px;
+            font-style: italic;
+        }
+
+        /* Typing */
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            padding: 10px 18px;
+            background: var(--agent-bubble);
+            border: 1px solid var(--border);
+            border-radius: 14px 14px 14px 4px;
+            gap: 5px;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .typing-indicator.visible {
+            display: flex;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--text-muted);
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            80%,
+            100% {
+                transform: scale(0.7);
+                opacity: 0.4;
+            }
+
+            40% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* --- Input Area --- */
+        .input-area {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 14px 24px;
+            flex-shrink: 0;
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 5px 8px 5px 16px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .input-wrapper input {
+            flex: 1;
+            padding: 9px 0;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-size: 13px;
+            font-family: inherit;
+        }
+
+        .input-wrapper input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .btn-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: none;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .btn-send {
+            background: var(--accent);
+        }
+
+        .btn-send:hover {
+            background: var(--accent-light);
+            transform: scale(1.05);
+        }
+
+        .btn-send:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-mic {
+            background: var(--bg-card);
+            border: 1px solid var(--border) !important;
+            color: var(--text-secondary);
+        }
+
+        .btn-mic:hover {
+            border-color: var(--accent) !important;
+            color: var(--accent-light);
+        }
+
+        .btn-mic.recording {
+            background: var(--mic-active);
+            border-color: var(--mic-active) !important;
+            color: white;
+            animation: micPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes micPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 0 10px rgba(231, 76, 60, 0);
+            }
+        }
+
+        .input-hint {
+            text-align: center;
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 0 24px 12px;
+        }
+
+        .quick-btn {
+            padding: 6px 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quick-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent-light);
+            background: rgba(108, 92, 231, 0.08);
+        }
+
+        /* Welcome */
+        .welcome-message {
+            text-align: center;
+            padding: 50px 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .welcome-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 16px;
+            box-shadow: 0 8px 30px var(--accent-glow);
+        }
+
+        .welcome-message h2 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .welcome-message p {
+            font-size: 12px;
+            color: var(--text-secondary);
+            max-width: 420px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Start Call Button */
+        .btn-start-call {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 28px;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 25px rgba(39, 174, 96, 0.4);
+            letter-spacing: 0.3px;
+        }
+
+        .btn-start-call:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 10px 35px rgba(39, 174, 96, 0.5);
+        }
+
+        .btn-start-call:active {
+            transform: scale(0.97);
+        }
+
+        .btn-start-call .call-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        /* End Call Button */
+        .btn-end-call {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            margin: 10px auto;
+            padding: 10px 28px;
+            background: var(--danger);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-end-call.visible {
+            display: inline-flex;
+        }
+
+        .btn-end-call:hover {
+            background: #c0392b;
+            transform: scale(1.03);
+        }
+
+        /* Call active state indicator */
+        .call-active-bar {
+            display: none;
+            background: linear-gradient(90deg, rgba(39, 174, 96, 0.15), rgba(39, 174, 96, 0.05));
+            border-bottom: 1px solid rgba(39, 174, 96, 0.3);
+            padding: 8px 24px;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--success);
+            flex-shrink: 0;
+        }
+
+        .call-active-bar.visible {
+            display: flex;
+        }
+
+        .call-timer {
+            font-family: 'SF Mono', monospace;
+            font-size: 12px;
+            color: var(--success);
+        }
+
+        @media (max-width: 600px) {
+            .message {
+                max-width: 95%;
+            }
+
+            .header {
+                padding: 10px 14px;
+            }
+
+            .chat-container {
+                padding: 12px;
+            }
+
+            .input-area {
+                padding: 10px 14px;
+            }
+
+            .config-bar {
+                padding: 6px 14px;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-left">
+            <div class="logo-icon">RX</div>
+            <div class="header-title">
+                <h1>Samay AI -- Agent Test Harness</h1>
+                <p id="headerSubtitle">Loading config...</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="status-badge">
+                <div class="status-dot"></div> Online
+            </div>
+            <button class="btn-small" id="voiceToggle" onclick="toggleVoiceMode()">Voice: OFF</button>
+            <button class="btn-small danger" onclick="resetChat()">Reset</button>
+        </div>
+    </div>
+
+    <!-- Config Tags -->
+    <div class="config-bar" id="configBar">
+        <span>Pipeline:</span>
+        <span class="config-tag" id="tagLLM">...</span>
+        <span class="config-tag" id="tagSTT">...</span>
+        <span class="config-tag" id="tagTTS">...</span>
+    </div>
+
+    <!-- System Prompt -->
+    <div class="system-banner" onclick="togglePrompt()">
+        <span style="color:var(--accent-light);">&#9881;</span>
+        <span class="system-banner-text">System Prompt (from config.py)</span>
+        <span class="system-banner-toggle" id="promptToggle">Show</span>
+    </div>
+    <div class="system-prompt-panel" id="promptPanel">
+        <pre id="systemPromptText">Loading...</pre>
+    </div>
+
+    <!-- Call Active Bar -->
+    <div class="call-active-bar" id="callActiveBar">
+        <div class="status-dot"></div>
+        Call in progress
+        <span class="call-timer" id="callTimer">00:00</span>
+        <button class="btn-end-call visible" id="endCallBtn" onclick="endCall()"
+            style="display:none; margin:0; padding:6px 16px; font-size:11px;">End Call</button>
+        <button class="btn-small" id="downloadRecBtn" onclick="downloadRecording()"
+            style="display:none; margin:0; padding:6px 16px; font-size:11px; border-color:var(--success); color:var(--success);">Download
+            Recording</button>
+    </div>
+
+    <!-- Chat -->
+    <div class="chat-container" id="chatContainer">
+        <div class="welcome-message" id="welcomeMsg">
+            <div class="welcome-icon">RX</div>
+            <h2>Full Voice Pipeline Test</h2>
+            <p>Test the agent with text or voice. Click "Start Call" to simulate an outbound call where the agent greets
+                you first. Or use the text chat and quick actions below.</p>
+            <button class="btn-start-call" id="startCallBtn" onclick="startCall()">
+                <span class="call-icon">&#9742;</span>
+                Start Call
+            </button>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions" id="quickActions">
+        <button class="quick-btn" onclick="sendQuick('Hi, what courses do you offer?')">Ask about courses</button>
+        <button class="quick-btn" onclick="sendQuick('What is the status of my ticket 7772?')">Ticket status
+            test</button>
+        <button class="quick-btn" onclick="sendQuick('I want to speak to a human right now')">Request human</button>
+        <button class="quick-btn"
+            onclick="sendQuick('This is ridiculous! Your app crashed and I lost all my data! I am furious!')">Frustrated
+            user</button>
+        <button class="quick-btn" onclick="sendQuick('My app keeps crashing on login')">Tech issue</button>
+    </div>
+
+    <!-- Input -->
+    <div class="input-area">
+        <div class="input-wrapper">
+            <input type="text" id="messageInput" placeholder="Type a message or hold mic..." autocomplete="off" />
+            <button class="btn-icon btn-mic" id="micBtn" onmousedown="startRecording()" onmouseup="stopRecording()"
+                ontouchstart="startRecording()" ontouchend="stopRecording()" title="Hold to speak">&#9679;</button>
+            <button class="btn-icon btn-send" id="sendBtn" onclick="sendMessage()">&#9654;</button>
+        </div>
+        <div class="input-hint" id="inputHint">Press Enter to send | Hold microphone to speak</div>
+    </div>
+
+    <script>
+        // --- State ---
+        const chatContainer = document.getElementById('chatContainer');
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const micBtn = document.getElementById('micBtn');
+        const welcomeMsg = document.getElementById('welcomeMsg');
+        const quickActions = document.getElementById('quickActions');
+        const promptPanel = document.getElementById('promptPanel');
+        const promptToggle = document.getElementById('promptToggle');
+        const voiceToggleBtn = document.getElementById('voiceToggle');
+        const inputHint = document.getElementById('inputHint');
+
+        const SESSION_ID = 'test_' + Date.now();
+        let isFirstMessage = true;
+        let voiceMode = false;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let isRecording = false;
+        let currentAudio = null;
+        let callActive = false;
+        let callTimerInterval = null;
+        let callSeconds = 0;
+        let micStream = null;  // Persistent mic stream for the call
+
+        // --- Start Call (simulates outbound call -- agent greets first) ---
+        async function startCall() {
+            // Request mic permission IMMEDIATELY on Start Call
+            try {
+                micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                inputHint.textContent = 'Microphone connected. Starting call...';
+            } catch (err) {
+                console.error('Mic permission denied:', err);
+                inputHint.textContent = 'Microphone access denied. Please allow microphone and try again.';
+                return; // Do not start call if mic is denied
+            }
+
+            callActive = true;
+            voiceMode = true;
+            voiceToggleBtn.textContent = 'Voice: ON';
+            voiceToggleBtn.classList.add('active');
+            document.getElementById('startCallBtn').style.display = 'none';
+            document.getElementById('callActiveBar').classList.add('visible');
+            document.getElementById('endCallBtn').style.display = 'inline-flex';
+            document.getElementById('downloadRecBtn').style.display = 'none';
+            if (quickActions) quickActions.style.display = 'none';
+            inputHint.textContent = 'Call active -- Hold mic to speak | Agent will reply with audio';
+
+            // Start call timer
+            callSeconds = 0;
+            callTimerInterval = setInterval(() => {
+                callSeconds++;
+                const m = String(Math.floor(callSeconds / 60)).padStart(2, '0');
+                const s = String(callSeconds % 60).padStart(2, '0');
+                document.getElementById('callTimer').textContent = m + ':' + s;
+            }, 1000);
+
+            // Agent greets first (mirrors INITIAL_GREETING from config.py)
+            if (isFirstMessage) { welcomeMsg.style.display = 'none'; isFirstMessage = false; }
+            showTyping();
+            try {
+                const res = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message: 'The user has just picked up the phone. Greet them immediately.',
+                        session_id: SESSION_ID,
+                        voice_mode: true
+                    })
+                });
+                const data = await res.json();
+                hideTyping();
+                if (data.reply) {
+                    addMessage('agent', data.reply, data.audio_b64 || null);
+                }
+            } catch (err) {
+                hideTyping();
+                addMessage('agent', 'Call failed to connect. Is the test server running?');
+            }
+        }
+
+        function endCall() {
+            callActive = false;
+            voiceMode = false;
+            voiceToggleBtn.textContent = 'Voice: OFF';
+            voiceToggleBtn.classList.remove('active');
+            if (callTimerInterval) { clearInterval(callTimerInterval); callTimerInterval = null; }
+            document.getElementById('endCallBtn').style.display = 'none';
+            // Show download button
+            document.getElementById('downloadRecBtn').style.display = 'inline-flex';
+            if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+            // Release mic stream
+            if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
+            addMessage('agent', '[Call ended]');
+            inputHint.textContent = 'Call ended. Download your recording or Reset for a new call.';
+        }
+
+        function downloadRecording() {
+            window.open('/api/recording?session_id=' + SESSION_ID, '_blank');
+        }
+
+        // --- Load config from server ---
+        fetch('/api/config').then(r => r.json()).then(cfg => {
+            document.getElementById('headerSubtitle').textContent = `LLM: ${cfg.llm_model} | STT: ${cfg.stt_model} | TTS: ${cfg.tts_model}`;
+            document.getElementById('tagLLM').textContent = 'LLM: ' + cfg.llm_model;
+            document.getElementById('tagSTT').textContent = 'STT: ' + cfg.stt_model;
+            document.getElementById('tagTTS').textContent = 'TTS: ' + cfg.tts_model;
+            document.getElementById('systemPromptText').textContent = cfg.system_prompt;
+        }).catch(() => {
+            document.getElementById('headerSubtitle').textContent = 'Could not load config';
+        });
+
+        // --- Voice Mode ---
+        function toggleVoiceMode() {
+            voiceMode = !voiceMode;
+            voiceToggleBtn.textContent = voiceMode ? 'Voice: ON' : 'Voice: OFF';
+            voiceToggleBtn.classList.toggle('active', voiceMode);
+            inputHint.textContent = voiceMode
+                ? 'Voice mode ON -- Hold mic to speak | Agent will reply with audio'
+                : 'Press Enter to send | Hold microphone to speak';
+        }
+
+        function togglePrompt() {
+            promptPanel.classList.toggle('open');
+            promptToggle.textContent = promptPanel.classList.contains('open') ? 'Hide' : 'Show';
+        }
+
+        function getTimestamp() {
+            return new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // --- Messages ---
+        function addMessage(role, text, audioB64) {
+            if (isFirstMessage) { welcomeMsg.style.display = 'none'; isFirstMessage = false; }
+
+            const wrapper = document.createElement('div');
+            wrapper.className = `message ${role}`;
+
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar';
+            avatar.textContent = role === 'agent' ? 'RX' : 'U';
+
+            const content = document.createElement('div');
+            content.className = 'message-content';
+
+            const bubble = document.createElement('div');
+            bubble.className = 'message-bubble';
+            bubble.textContent = text;
+
+            const meta = document.createElement('div');
+            meta.className = 'message-meta';
+
+            const time = document.createElement('div');
+            time.className = 'message-time';
+            time.textContent = getTimestamp();
+            meta.appendChild(time);
+
+            // Add play button if audio is available
+            if (audioB64 && role === 'agent') {
+                const playBtn = document.createElement('button');
+                playBtn.className = 'btn-play-audio';
+                playBtn.innerHTML = '&#9654;';
+                playBtn.title = 'Play audio';
+                playBtn.onclick = () => playAudioB64(audioB64);
+                meta.appendChild(playBtn);
+            }
+
+            content.appendChild(bubble);
+            content.appendChild(meta);
+            wrapper.appendChild(avatar);
+            wrapper.appendChild(content);
+            chatContainer.appendChild(wrapper);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+
+            // Auto-play TTS audio in voice mode
+            if (audioB64 && role === 'agent' && voiceMode) {
+                playAudioB64(audioB64);
+            }
+        }
+
+        function addToolEvent(tool, args, result) {
+            const el = document.createElement('div');
+            el.className = 'tool-event';
+            let icon = '&#9881;';
+            if (tool === 'transfer_call') icon = '&#8644;';
+            else if (tool === 'log_ticket') icon = '&#9998;';
+            else if (tool === 'schedule_callback') icon = '&#9888;';
+            el.innerHTML = `
+                <div class="tool-event-icon">${icon}</div>
+                <div class="tool-event-body">
+                    <div class="tool-event-name">${tool}()</div>
+                    <div class="tool-event-args">${JSON.stringify(args)}</div>
+                    <div class="tool-event-result">${result}</div>
+                </div>`;
+            chatContainer.appendChild(el);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function showTyping() {
+            let el = document.getElementById('typingIndicator');
+            if (!el) {
+                el = document.createElement('div');
+                el.id = 'typingIndicator';
+                el.className = 'typing-indicator';
+                el.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+                chatContainer.appendChild(el);
+            }
+            el.classList.add('visible');
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function hideTyping() {
+            const el = document.getElementById('typingIndicator');
+            if (el) el.remove();
+        }
+
+        // --- Audio Playback ---
+        function playAudioB64(b64) {
+            if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+            const audio = new Audio('data:audio/mpeg;base64,' + b64);
+            currentAudio = audio;
+            audio.play().catch(e => console.warn('Audio play failed:', e));
+        }
+
+        // --- Microphone Recording (reuses persistent mic stream) ---
+        async function startRecording() {
+            if (isRecording) return;
+            try {
+                // Reuse existing mic stream from startCall, or request a new one
+                const stream = micStream || await navigator.mediaDevices.getUserMedia({ audio: true });
+                if (!micStream) micStream = stream;
+                audioChunks = [];
+                mediaRecorder = new MediaRecorder(stream, { mimeType: 'audio/webm;codecs=opus' });
+                mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) audioChunks.push(e.data); };
+                mediaRecorder.start();
+                isRecording = true;
+                micBtn.classList.add('recording');
+                inputHint.textContent = 'Recording... release to send';
+            } catch (err) {
+                console.error('Mic access denied:', err);
+                inputHint.textContent = 'Microphone access denied. Check browser permissions.';
+            }
+        }
+
+        async function stopRecording() {
+            if (!isRecording || !mediaRecorder) return;
+            isRecording = false;
+            micBtn.classList.remove('recording');
+            inputHint.textContent = voiceMode
+                ? 'Voice mode ON -- Hold mic to speak | Agent will reply with audio'
+                : 'Press Enter to send | Hold microphone to speak';
+
+            mediaRecorder.stop();
+            mediaRecorder.onstop = async () => {
+                const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                // Do NOT stop tracks here -- keep mic stream alive during call
+
+                if (audioBlob.size < 1000) return; // Too short, ignore
+
+                inputHint.textContent = 'Transcribing with Deepgram...';
+                try {
+                    const res = await fetch('/api/stt', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'audio/webm' },
+                        body: audioBlob
+                    });
+                    const data = await res.json();
+                    if (data.transcript && data.transcript.trim()) {
+                        messageInput.value = data.transcript;
+                        // Auto-send in voice mode
+                        if (voiceMode) {
+                            sendMessage();
+                        }
+                    } else {
+                        inputHint.textContent = 'Could not transcribe. Try speaking more clearly.';
+                    }
+                } catch (err) {
+                    console.error('STT error:', err);
+                    inputHint.textContent = 'STT request failed.';
+                }
+            };
+        }
+
+        // --- Send Message ---
+        async function sendMessage() {
+            const text = messageInput.value.trim();
+            if (!text) return;
+            messageInput.value = '';
+            sendBtn.disabled = true;
+            messageInput.disabled = true;
+            addMessage('user', text);
+            showTyping();
+            if (quickActions) quickActions.style.display = 'none';
+
+            try {
+                const res = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message: text,
+                        session_id: SESSION_ID,
+                        voice_mode: voiceMode
+                    })
+                });
+                const data = await res.json();
+                hideTyping();
+
+                if (data.tool_events && data.tool_events.length > 0) {
+                    for (const te of data.tool_events) {
+                        addToolEvent(te.tool, te.args, te.result);
+                    }
+                }
+                if (data.reply) {
+                    addMessage('agent', data.reply, data.audio_b64 || null);
+                }
+            } catch (err) {
+                hideTyping();
+                addMessage('agent', 'Connection error. Is test_server.py running?');
+                console.error(err);
+            }
+            sendBtn.disabled = false;
+            messageInput.disabled = false;
+            messageInput.focus();
+        }
+
+        function sendQuick(text) { messageInput.value = text; sendMessage(); }
+
+        async function resetChat() {
+            try { await fetch('/api/reset', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session_id: SESSION_ID }) }); } catch (e) { }
+            chatContainer.innerHTML = '';
+            isFirstMessage = true;
+            chatContainer.appendChild(welcomeMsg);
+            welcomeMsg.style.display = '';
+            if (quickActions) { quickActions.style.display = 'flex'; chatContainer.parentNode.insertBefore(quickActions, document.querySelector('.input-area')); }
+        }
+
+        messageInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+        });
+        messageInput.focus();
+    </script>
+</body>
+
+</html>
