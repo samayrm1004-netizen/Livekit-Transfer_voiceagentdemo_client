@@ -14,3 +14,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-03-17 14:39] - refactor(hooks): extract useVoiceAgent hook for cleaner state access
 - Provided single reactive interface for call duration, status, and transcript.
+
+## [2026-03-17 18:19] - test(webrtc): add mock room connection test harness
+- Verified state transitions through connecting, connected, and disconnected.
