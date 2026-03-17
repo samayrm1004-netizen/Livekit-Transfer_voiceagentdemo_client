@@ -11,3 +11,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-03-17 12:02] - feat(transfer): implement cold-transfer trigger protocol to human operator
 - Dispatched SIP transfer webhook when sentiment score drops below threshold.
+
+## [2026-03-17 14:39] - refactor(hooks): extract useVoiceAgent hook for cleaner state access
+- Provided single reactive interface for call duration, status, and transcript.
