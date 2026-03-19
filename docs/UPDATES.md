@@ -17,3 +17,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-03-17 18:19] - test(webrtc): add mock room connection test harness
 - Verified state transitions through connecting, connected, and disconnected.
+
+## [2026-03-19 11:43] - chore: update LiveKit client SDK to latest minor release
+- Adopted upstream WebRTC performance enhancements and connection fixes.
