@@ -23,3 +23,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-03-19 13:07] - refactor(hooks): extract useVoiceAgent hook for cleaner state access
 - Provided single reactive interface for call duration, status, and transcript.
+
+## [2026-03-19 14:35] - fix(latency): decrease silence detection threshold for faster barge-in
+- Reduced VAD hangover duration to 350ms to allow natural user interruptions.
