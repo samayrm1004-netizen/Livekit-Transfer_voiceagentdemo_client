@@ -32,3 +32,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-03-24 18:49] - refactor(agent): decouple speech synthesis listener from room connection
 - Isolated audio output playback state from WebRTC signaling logic.
+
+## [2026-03-24 21:04] - fix(latency): decrease silence detection threshold for faster barge-in
+- Reduced VAD hangover duration to 350ms to allow natural user interruptions.
