@@ -38,3 +38,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-03-26 20:05] - fix(call): ensure proper disconnect cleanup on browser tab close
 - Sent beforeunload leave room event to gracefully release server worker.
+
+## [2026-03-29 12:50] - refactor(hooks): extract useVoiceAgent hook for cleaner state access
+- Provided single reactive interface for call duration, status, and transcript.
