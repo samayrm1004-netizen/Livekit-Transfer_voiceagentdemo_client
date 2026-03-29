@@ -41,3 +41,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-03-29 12:50] - refactor(hooks): extract useVoiceAgent hook for cleaner state access
 - Provided single reactive interface for call duration, status, and transcript.
+
+## [2026-03-29 20:44] - refactor(agent): decouple speech synthesis listener from room connection
+- Isolated audio output playback state from WebRTC signaling logic.
