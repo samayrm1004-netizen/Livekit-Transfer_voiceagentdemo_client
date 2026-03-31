@@ -50,3 +50,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-03-31 19:18] - feat(audio): add real-time FFT frequency visualizer component
 - Rendered smooth animated audio bars matching incoming agent voice.
+
+## [2026-03-31 19:34] - feat(echo): enable browser acoustic echo cancellation constraints
+- Configured mandatory echoCancellation and noiseSuppression on audio track.
