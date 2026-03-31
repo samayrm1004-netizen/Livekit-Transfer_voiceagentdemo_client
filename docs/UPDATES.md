@@ -47,3 +47,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-03-30 13:59] - feat(transfer): implement cold-transfer trigger protocol to human operator
 - Dispatched SIP transfer webhook when sentiment score drops below threshold.
+
+## [2026-03-31 19:18] - feat(audio): add real-time FFT frequency visualizer component
+- Rendered smooth animated audio bars matching incoming agent voice.
