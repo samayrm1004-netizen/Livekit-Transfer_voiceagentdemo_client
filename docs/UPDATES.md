@@ -59,3 +59,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-04-09 20:14] - feat(transfer): implement cold-transfer trigger protocol to human operator
 - Dispatched SIP transfer webhook when sentiment score drops below threshold.
+
+## [2026-04-09 20:53] - feat(transcript): add scrolling real-time conversation transcript box
+- Auto-scrolled chat pane to latest recognized speech segment.
