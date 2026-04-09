@@ -56,3 +56,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-04-09 18:09] - refactor(agent): decouple speech synthesis listener from room connection
 - Isolated audio output playback state from WebRTC signaling logic.
+
+## [2026-04-09 20:14] - feat(transfer): implement cold-transfer trigger protocol to human operator
+- Dispatched SIP transfer webhook when sentiment score drops below threshold.
