@@ -74,3 +74,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-04-14 11:45] - test(webrtc): add mock room connection test harness
 - Verified state transitions through connecting, connected, and disconnected.
+
+## [2026-04-14 21:38] - test(webrtc): add mock room connection test harness
+- Verified state transitions through connecting, connected, and disconnected.
