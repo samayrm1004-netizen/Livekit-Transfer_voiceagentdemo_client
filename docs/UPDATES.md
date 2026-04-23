@@ -86,3 +86,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-04-16 18:47] - feat(transcript): add scrolling real-time conversation transcript box
 - Auto-scrolled chat pane to latest recognized speech segment.
+
+## [2026-04-23 13:45] - feat(controls): add mute toggle and audio input device selector
+- Allowed users to switch microphones and check live input volume levels.
