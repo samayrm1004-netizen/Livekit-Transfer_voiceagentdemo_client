@@ -89,3 +89,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-04-23 13:45] - feat(controls): add mute toggle and audio input device selector
 - Allowed users to switch microphones and check live input volume levels.
+
+## [2026-04-23 21:38] - fix(webrtc): handle ICE renegotiation smoothly on network handover
+- Prevented dropped calls when switching from Wi-Fi to cellular data.
