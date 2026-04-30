@@ -101,3 +101,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-04-30 12:07] - refactor(agent): decouple speech synthesis listener from room connection
 - Isolated audio output playback state from WebRTC signaling logic.
+
+## [2026-04-30 15:36] - chore: update LiveKit client SDK to latest minor release
+- Adopted upstream WebRTC performance enhancements and connection fixes.
