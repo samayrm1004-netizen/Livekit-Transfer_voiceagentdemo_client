@@ -92,3 +92,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-04-23 21:38] - fix(webrtc): handle ICE renegotiation smoothly on network handover
 - Prevented dropped calls when switching from Wi-Fi to cellular data.
+
+## [2026-04-30 10:32] - feat(transcript): add scrolling real-time conversation transcript box
+- Auto-scrolled chat pane to latest recognized speech segment.
