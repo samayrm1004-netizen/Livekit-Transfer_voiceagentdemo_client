@@ -98,3 +98,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-04-30 11:34] - feat(controls): add mute toggle and audio input device selector
 - Allowed users to switch microphones and check live input volume levels.
+
+## [2026-04-30 12:07] - refactor(agent): decouple speech synthesis listener from room connection
+- Isolated audio output playback state from WebRTC signaling logic.
