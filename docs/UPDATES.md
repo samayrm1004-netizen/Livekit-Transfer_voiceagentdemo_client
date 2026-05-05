@@ -107,3 +107,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-04-30 18:02] - feat(transfer): implement cold-transfer trigger protocol to human operator
 - Dispatched SIP transfer webhook when sentiment score drops below threshold.
+
+## [2026-05-05 10:53] - feat(controls): add mute toggle and audio input device selector
+- Allowed users to switch microphones and check live input volume levels.
