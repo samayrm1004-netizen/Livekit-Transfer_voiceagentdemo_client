@@ -110,3 +110,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-05-05 10:53] - feat(controls): add mute toggle and audio input device selector
 - Allowed users to switch microphones and check live input volume levels.
+
+## [2026-05-14 16:50] - fix(latency): decrease silence detection threshold for faster barge-in
+- Reduced VAD hangover duration to 350ms to allow natural user interruptions.
