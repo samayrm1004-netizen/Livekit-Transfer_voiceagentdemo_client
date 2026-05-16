@@ -113,3 +113,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-05-14 16:50] - fix(latency): decrease silence detection threshold for faster barge-in
 - Reduced VAD hangover duration to 350ms to allow natural user interruptions.
+
+## [2026-05-16 12:06] - fix(latency): decrease silence detection threshold for faster barge-in
+- Reduced VAD hangover duration to 350ms to allow natural user interruptions.
