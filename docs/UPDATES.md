@@ -125,3 +125,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-05-22 10:10] - feat(transfer): implement cold-transfer trigger protocol to human operator
 - Dispatched SIP transfer webhook when sentiment score drops below threshold.
+
+## [2026-05-22 11:08] - perf(stream): minimize audio playback latency with custom audio context
+- Pre-warmed Web Audio context on user gesture to avoid initial stutter.
