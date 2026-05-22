@@ -128,3 +128,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-05-22 11:08] - perf(stream): minimize audio playback latency with custom audio context
 - Pre-warmed Web Audio context on user gesture to avoid initial stutter.
+
+## [2026-05-22 22:30] - refactor(hooks): extract useVoiceAgent hook for cleaner state access
+- Provided single reactive interface for call duration, status, and transcript.
