@@ -131,3 +131,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-05-22 22:30] - refactor(hooks): extract useVoiceAgent hook for cleaner state access
 - Provided single reactive interface for call duration, status, and transcript.
+
+## [2026-05-25 14:02] - chore: update LiveKit client SDK to latest minor release
+- Adopted upstream WebRTC performance enhancements and connection fixes.
