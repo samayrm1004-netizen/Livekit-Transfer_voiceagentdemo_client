@@ -134,3 +134,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-05-25 14:02] - chore: update LiveKit client SDK to latest minor release
 - Adopted upstream WebRTC performance enhancements and connection fixes.
+
+## [2026-05-27 17:20] - fix(latency): decrease silence detection threshold for faster barge-in
+- Reduced VAD hangover duration to 350ms to allow natural user interruptions.
