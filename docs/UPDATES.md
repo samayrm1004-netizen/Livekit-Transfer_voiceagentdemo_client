@@ -137,3 +137,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-05-27 17:20] - fix(latency): decrease silence detection threshold for faster barge-in
 - Reduced VAD hangover duration to 350ms to allow natural user interruptions.
+
+## [2026-05-27 20:51] - feat(transfer): implement cold-transfer trigger protocol to human operator
+- Dispatched SIP transfer webhook when sentiment score drops below threshold.
