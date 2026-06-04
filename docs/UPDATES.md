@@ -140,3 +140,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-05-27 20:51] - feat(transfer): implement cold-transfer trigger protocol to human operator
 - Dispatched SIP transfer webhook when sentiment score drops below threshold.
+
+## [2026-06-04 16:10] - chore: update LiveKit client SDK to latest minor release
+- Adopted upstream WebRTC performance enhancements and connection fixes.
