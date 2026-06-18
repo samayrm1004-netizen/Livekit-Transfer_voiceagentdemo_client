@@ -146,3 +146,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-06-10 22:57] - chore: update LiveKit client SDK to latest minor release
 - Adopted upstream WebRTC performance enhancements and connection fixes.
+
+## [2026-06-18 20:15] - docs(deployment): update LiveKit Cloud server credentials setup guide
+- Added step-by-step instructions for room token generation.
