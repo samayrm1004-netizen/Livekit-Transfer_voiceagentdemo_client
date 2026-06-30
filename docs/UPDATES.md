@@ -149,3 +149,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-06-18 20:15] - docs(deployment): update LiveKit Cloud server credentials setup guide
 - Added step-by-step instructions for room token generation.
+
+## [2026-06-30 19:37] - fix(call): ensure proper disconnect cleanup on browser tab close
+- Sent beforeunload leave room event to gracefully release server worker.
