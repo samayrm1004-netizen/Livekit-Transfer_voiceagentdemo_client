@@ -152,3 +152,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-06-30 19:37] - fix(call): ensure proper disconnect cleanup on browser tab close
 - Sent beforeunload leave room event to gracefully release server worker.
+
+## [2026-06-30 21:36] - feat(transcript): add scrolling real-time conversation transcript box
+- Auto-scrolled chat pane to latest recognized speech segment.
