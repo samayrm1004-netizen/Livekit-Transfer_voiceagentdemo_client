@@ -155,3 +155,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-06-30 21:36] - feat(transcript): add scrolling real-time conversation transcript box
 - Auto-scrolled chat pane to latest recognized speech segment.
+
+## [2026-07-02 20:56] - refactor(agent): decouple speech synthesis listener from room connection
+- Isolated audio output playback state from WebRTC signaling logic.
