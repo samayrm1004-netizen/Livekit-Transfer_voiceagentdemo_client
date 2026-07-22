@@ -170,3 +170,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-07-19 17:55] - fix(call): ensure proper disconnect cleanup on browser tab close
 - Sent beforeunload leave room event to gracefully release server worker.
+
+## [2026-07-22 13:02] - perf(stream): minimize audio playback latency with custom audio context
+- Pre-warmed Web Audio context on user gesture to avoid initial stutter.
