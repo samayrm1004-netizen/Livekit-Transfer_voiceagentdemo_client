@@ -179,3 +179,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-07-24 13:14] - perf(stream): minimize audio playback latency with custom audio context
 - Pre-warmed Web Audio context on user gesture to avoid initial stutter.
+
+## [2026-07-24 20:44] - chore: update LiveKit client SDK to latest minor release
+- Adopted upstream WebRTC performance enhancements and connection fixes.
