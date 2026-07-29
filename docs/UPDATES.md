@@ -182,3 +182,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-07-24 20:44] - chore: update LiveKit client SDK to latest minor release
 - Adopted upstream WebRTC performance enhancements and connection fixes.
+
+## [2026-07-29 11:49] - fix(call): ensure proper disconnect cleanup on browser tab close
+- Sent beforeunload leave room event to gracefully release server worker.
