@@ -191,3 +191,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-07-29 19:17] - refactor(agent): decouple speech synthesis listener from room connection
 - Isolated audio output playback state from WebRTC signaling logic.
+
+## [2026-07-29 20:15] - style(hud): update caller status indicator styling and pulse animation
+- Added glowing green status indicator when agent is actively speaking.
