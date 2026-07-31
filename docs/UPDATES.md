@@ -203,3 +203,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-07-31 17:35] - chore: update LiveKit client SDK to latest minor release
 - Adopted upstream WebRTC performance enhancements and connection fixes.
+
+## [2026-07-31 22:38] - chore: update LiveKit client SDK to latest minor release
+- Adopted upstream WebRTC performance enhancements and connection fixes.
