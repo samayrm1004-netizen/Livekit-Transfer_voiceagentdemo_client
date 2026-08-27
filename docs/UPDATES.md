@@ -212,3 +212,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-08-15 22:40] - fix(webrtc): handle ICE renegotiation smoothly on network handover
 - Prevented dropped calls when switching from Wi-Fi to cellular data.
+
+## [2026-08-27 16:13] - feat(transfer): implement cold-transfer trigger protocol to human operator
+- Dispatched SIP transfer webhook when sentiment score drops below threshold.
