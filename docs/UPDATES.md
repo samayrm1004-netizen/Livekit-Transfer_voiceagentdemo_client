@@ -218,3 +218,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-08-28 19:26] - fix(latency): decrease silence detection threshold for faster barge-in
 - Reduced VAD hangover duration to 350ms to allow natural user interruptions.
+
+## [2026-08-30 16:40] - style(hud): update caller status indicator styling and pulse animation
+- Added glowing green status indicator when agent is actively speaking.
