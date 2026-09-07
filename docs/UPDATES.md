@@ -224,3 +224,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-08-30 22:30] - fix(latency): decrease silence detection threshold for faster barge-in
 - Reduced VAD hangover duration to 350ms to allow natural user interruptions.
+
+## [2026-09-07 12:30] - docs(deployment): update LiveKit Cloud server credentials setup guide
+- Added step-by-step instructions for room token generation.
