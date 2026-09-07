@@ -227,3 +227,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-09-07 12:30] - docs(deployment): update LiveKit Cloud server credentials setup guide
 - Added step-by-step instructions for room token generation.
+
+## [2026-09-07 22:20] - perf(stream): minimize audio playback latency with custom audio context
+- Pre-warmed Web Audio context on user gesture to avoid initial stutter.
