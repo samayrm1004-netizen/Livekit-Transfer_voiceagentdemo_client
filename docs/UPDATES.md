@@ -230,3 +230,6 @@ Real-time WebRTC audio handling and voice agent interface updates.
 
 ## [2026-09-07 22:20] - perf(stream): minimize audio playback latency with custom audio context
 - Pre-warmed Web Audio context on user gesture to avoid initial stutter.
+
+## [2026-09-08 16:48] - feat(echo): enable browser acoustic echo cancellation constraints
+- Configured mandatory echoCancellation and noiseSuppression on audio track.
